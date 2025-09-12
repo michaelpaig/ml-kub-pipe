@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ml-kub-deployment
+  labels:
+    app: ml-kub-pipe
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ml-kub-pipe
+  template:
+    metadata:
+      labels:
+        app: ml-kub-pipe
+    spec:
+      containers:
+      - name: ml-kub-pipe
+        image: jesusforever123/iris-flask-app:latest
+        ports:
+        - containerPort: 5000
